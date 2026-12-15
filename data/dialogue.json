@@ -1,0 +1,67 @@
+{
+  "_note": "오프닝 대사. 노션에 있는 대사 예시(발베르데·모레티·브룩스)를 살리고 나머지는 제작 검토용 임시 대사다. 확정 설정이 아니므로 자유롭게 고쳐도 된다. speaker는 characters.json의 id 또는 아래 speakers의 id.",
+  "speakers": {
+    "child": {"name": "아이", "color": "#e0b04a"},
+    "villager": {"name": "마을 주민", "color": "#c9bfae"}
+  },
+  "dialogues": {
+    "wake_up": [
+      {"speaker": "walker", "text": "...으윽."},
+      {"speaker": "walker", "text": "여긴 어디지. 작전 지역이 아닌데."},
+      {"speaker": "walker", "text": "소총도, 무전기도 없다. 장비가 전부 사라졌어."},
+      {"speaker": "walker", "text": "분대원들도 근처에 있을지 모른다. 우선 주변부터 살펴보자."}
+    ],
+    "valverde_join": [
+      {"speaker": "valverde", "text": "...대위님? 대위님! 다행이다, 저만 이상한 데 떨어진 줄 알았습니다."},
+      {"speaker": "walker", "text": "다친 데는 없나, 발베르데?"},
+      {"speaker": "valverde", "text": "멀쩡합니다. 장비는 몽땅 사라졌지만요."},
+      {"speaker": "walker", "text": "다른 대원들도 이 근처에 있을 거다. 같이 찾는다."},
+      {"speaker": "valverde", "text": "처음 해보는 건데요. 뭐, 두 번째엔 좀 더 잘하겠죠."}
+    ],
+    "brooks_join": [
+      {"speaker": "brooks", "text": "젠장... 머리가 깨질 것 같군."},
+      {"speaker": "valverde", "text": "브룩스 상사님!"},
+      {"speaker": "brooks", "text": "소리 지르지 마, 일병. 귀는 멀쩡하니까."},
+      {"speaker": "brooks", "text": "대위님도 무사하시군요. 다친 데 있으면 지금 말하십시오. 나중에 쓰러지지 말고."},
+      {"speaker": "walker", "text": "괜찮다. 셋이면 시작은 할 수 있다. 숲을 빠져나갈 길부터 찾자."}
+    ],
+    "child_meet": [
+      {"speaker": "child", "text": "...누, 누구세요? 혹시 기사님들이에요?"},
+      {"speaker": "walker", "text": "기사는 아니다. 길을 잃었을 뿐이야. 놀라게 해서 미안하구나."},
+      {"speaker": "child", "text": "장작은 다 모았어요. 마을은 저쪽이에요. 따라오세요!"},
+      {"speaker": "brooks", "text": "애가 우리보다 길을 잘 아는군."}
+    ],
+    "village_arrival": [
+      {"speaker": "child", "text": "여기가 우리 마을이에요."},
+      {"speaker": "valverde", "text": "...생각보다 조용하네요."},
+      {"speaker": "child", "text": "요즘은 다들 배가 고파서 그래요. 곳간이 텅 비었거든요."},
+      {"speaker": "walker", "text": "......"},
+      {"speaker": "child", "text": "아, 아까 아저씨들이랑 비슷한 옷을 입은 사람도 왔었어요. 저쪽에서 어른들이랑 얘기하고 있을 거예요."}
+    ],
+    "moretti_join": [
+      {"speaker": "villager", "text": "그러니까 그 '무전'이라는 게 어느 영지에 있는 거요?"},
+      {"speaker": "moretti", "text": "영지가 아니라... 음, 멀리 있는 사람과 말을 주고받는 물건인데—"},
+      {"speaker": "villager", "text": "멀리 있는 사람과 어떻게 말을 하오? 소리를 아주 크게 지르는 거요?"},
+      {"speaker": "moretti", "text": "...아, 대위님!"},
+      {"speaker": "moretti", "text": "말은 통하는데 대화가 안 통합니다."},
+      {"speaker": "walker", "text": "무사해서 다행이다, 모레티."},
+      {"speaker": "moretti", "text": "...좋습니다, 일단 이름부터 물어볼까요?"},
+      {"speaker": "walker", "text": "넷이다. 나머지 넷도 반드시 찾는다."}
+    ],
+    "child_talk": [
+      {"speaker": "child", "text": "마을은 저쪽이에요!"}
+    ],
+    "child_talk_village": [
+      {"speaker": "child", "text": "아저씨들, 진짜 기사님 아니에요? ...나중에 검 쓰는 법 가르쳐 주세요."}
+    ],
+    "villager_wary": [
+      {"speaker": "villager", "text": "...외지인이구려. 줄 것도 없으니 볼일 없으면 지나가시오."}
+    ],
+    "villager_tax": [
+      {"speaker": "villager", "text": "징세관이 다녀간 뒤로 곳간이 텅 비었소. 겨울을 어찌 날지..."}
+    ],
+    "villager_field": [
+      {"speaker": "villager", "text": "올해 거둔 건 거의 다 세금으로 나갔소. 그래도 밭은 갈아야지."}
+    ]
+  }
+}

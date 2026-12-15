@@ -1,0 +1,54 @@
+# No Man's Era — 첫 마일스톤 프로토타입
+
+노션 기획서 「No Man's Era | 게임 기획 프로젝트」의 첫 마일스톤(숲에서 깨어남 → 마을에서 4인 합류)을
+Godot 4.8 + GDScript로 구현한 프로토타입입니다. 그래픽은 기획서 QA 계획대로 **임시 사각형**이고,
+이동·선택·명령·이벤트 흐름을 먼저 검증하는 단계입니다.
+
+## 실행
+
+1. Godot 4.8 실행 → 「가져오기」 → 이 폴더의 `project.godot` 선택 → 실행(F5)
+2. 또는 PowerShell에서:
+   ```powershell
+   & "$env:LOCALAPPDATA\Microsoft\WinGet\Packages\GodotEngine.GodotEngine_Microsoft.Winget.Source_8wekyb3d8bbwe\Godot_v4.8-stable_win64.exe" --path .
+   ```
+
+## 조작 (게임 안에서 F1)
+
+| 입력 | 동작 |
+|---|---|
+| 우클릭 | 이동 / 주민 우클릭: 다가가서 대화 |
+| 좌클릭 · Shift+좌클릭 · 드래그 · 더블클릭 | 선택 · 추가/해제 · 박스 선택 · 화면 안 전원 |
+| Ctrl+A / X | 전원 선택 / 정지 |
+| Ctrl+1~9 / 1~9 | 부대 지정 / 호출 (두 번 누르면 카메라 이동) |
+| WASD·방향키 / 휠 / 가운데 드래그 / Space | 카메라 이동 / 줌 / 이동 / 선택 대원에게 |
+| Tab / H / F5 / F9 / F10 | 능력치 / 힌트 / 저장 / 불러오기 / 디버그 |
+
+## 구조
+
+```
+data/                       ← 내용은 전부 여기 (코드 수정 없이 고칠 수 있음)
+  characters.json           8인 프로필·능력치 (노션 02·10)
+  dialogue.json             대사 (노션 예시 대사 + 검토용 임시 대사)
+  scenario_opening.json     배치·NPC·목표/힌트·이벤트 순서
+  maps/opening.json         맵 (seed 고정 생성 숲 + 마을)
+scripts/
+  main.gd                   조립·저장/불러오기·힌트
+  autoload/data_db.gd       JSON 로더
+  autoload/game_state.gd    플래그·파티·저장 파일
+  world/world_map.gd        타일·길찾기(AStarGrid2D)·임시 그래픽
+  units/unit.gd, npc_unit.gd  공통 유닛 (1~15명 같은 구조), NPC 행동(배회·안내)
+  control/selection_manager.gd, camera_controller.gd
+  ui/hud.gd                 목표·힌트·초상화·대화창·능력치 창
+  events/event_runner.gd    데이터 기반 이벤트 실행기
+tests/smoke_test.gd         오프닝 자동 진행 + 저장/불러오기 검사
+```
+
+자동 테스트:
+```powershell
+& "$env:LOCALAPPDATA\Microsoft\WinGet\Packages\GodotEngine.GodotEngine_Microsoft.Winget.Source_8wekyb3d8bbwe\Godot_v4.8-stable_win64_console.exe" --headless --path . res://tests/smoke_test.tscn
+```
+
+## 확정이 아닌 것 (검토용 임시값)
+
+대사 대부분, 좌표, 이동 속도 공식(순발력·지구력 기반), 힌트 문구·대기 시간, 카메라 줌 수치,
+나이 등 '(제안)' 항목. 기획서 범위(첫 마을 도착·4인 합류) 이후의 스토리는 작성하지 않았습니다.

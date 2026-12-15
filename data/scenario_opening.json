@@ -1,0 +1,83 @@
+{
+  "_note": "오프닝 시나리오: 숲에서 깨어남 → 발베르데 → 브룩스 → 아이 → 마을 → 모레티(4인). 순서는 노션 06·09 문서 기준. 좌표·힌트 문구·대기 시간은 검토용 임시값.",
+  "map": "opening",
+  "start": {"zoom": 1.6},
+  "placements": {
+    "walker":   {"cell": [8, 25],  "downed": true,  "appear": []},
+    "valverde": {"cell": [28, 14], "downed": true,  "appear": ["woke_up"]},
+    "brooks":   {"cell": [42, 34], "downed": true,  "appear": ["valverde_joined"]},
+    "moretti":  {"cell": [84, 28], "downed": false, "appear": ["child_met"]}
+  },
+  "npcs": [
+    {"id": "child", "speaker": "child", "label": "아이", "color": "#e0b04a", "size": 0.75, "cell": [57, 24], "behavior": "idle",
+     "appear": ["brooks_joined"],
+     "talk": [{"require": [], "dialogue": "child_talk"}, {"require": ["village_arrived"], "dialogue": "child_talk_village"}]},
+    {"id": "villager_a", "speaker": "villager", "label": "주민", "color": "#a39b8b", "cell": [85, 28], "behavior": "idle",
+     "appear": [],
+     "talk": [{"require": [], "dialogue": "villager_wary"}, {"require": ["village_arrived"], "dialogue": "villager_tax"}]},
+    {"id": "villager_b", "speaker": "villager", "label": "주민", "color": "#8f8676", "cell": [77, 22], "behavior": "wander", "wander_radius": 3,
+     "appear": [],
+     "talk": [{"require": [], "dialogue": "villager_wary"}, {"require": ["village_arrived"], "dialogue": "villager_tax"}]},
+    {"id": "villager_c", "speaker": "villager", "label": "주민", "color": "#9c8e70", "cell": [76, 36], "behavior": "wander", "wander_radius": 3,
+     "appear": [],
+     "talk": [{"require": [], "dialogue": "villager_wary"}, {"require": ["village_arrived"], "dialogue": "villager_field"}]}
+  ],
+  "objectives": {
+    "explore_forest":  {"text": "주변을 살펴보자", "hint": "땅을 우클릭하면 그곳으로 이동한다.", "hint_unless": "moved", "hint_delay": 8},
+    "find_squad":      {"text": "흩어진 분대원을 찾자", "hint": "대원을 클릭하거나 왼쪽 아래 초상화를 눌러 조작할 대원을 바꿀 수 있다.", "hint_unless": "switched", "hint_delay": 25},
+    "leave_forest":    {"text": "숲을 빠져나갈 길을 찾자", "hint": "드래그로 여러 대원을 한꺼번에 선택할 수 있다. (Ctrl+A: 전원)", "hint_unless": "multi_selected", "hint_delay": 15},
+    "follow_child":    {"text": "아이를 따라 마을로 가자", "hint": "아이는 일행이 가까이 있어야 앞장선다.", "hint_unless": "", "hint_delay": 40},
+    "explore_village": {"text": "마을을 둘러보자", "hint": "주민을 우클릭하면 다가가서 말을 건다.", "hint_unless": "talked", "hint_delay": 25},
+    "milestone_done":  {"text": "4인 합류 완료 — 자유롭게 둘러보자"}
+  },
+  "events": [
+    {"id": "wake_up", "actions": [
+      {"do": "camera_focus", "unit": "walker", "instant": true},
+      {"do": "wait", "seconds": 1.2},
+      {"do": "stand_up", "unit": "walker"},
+      {"do": "dialogue", "id": "wake_up"},
+      {"do": "select", "units": ["walker"]},
+      {"do": "set_flag", "flag": "woke_up"},
+      {"do": "objective", "id": "explore_forest"}
+    ]},
+    {"id": "find_valverde", "require": ["woke_up"], "trigger": {"type": "near", "target": "valverde", "radius": 3}, "actions": [
+      {"do": "stop_party"},
+      {"do": "stand_up", "unit": "valverde"},
+      {"do": "dialogue", "id": "valverde_join"},
+      {"do": "join", "unit": "valverde"},
+      {"do": "set_flag", "flag": "valverde_joined"},
+      {"do": "objective", "id": "find_squad"}
+    ]},
+    {"id": "find_brooks", "require": ["valverde_joined"], "trigger": {"type": "near", "target": "brooks", "radius": 3}, "actions": [
+      {"do": "stop_party"},
+      {"do": "stand_up", "unit": "brooks"},
+      {"do": "dialogue", "id": "brooks_join"},
+      {"do": "join", "unit": "brooks"},
+      {"do": "set_flag", "flag": "brooks_joined"},
+      {"do": "objective", "id": "leave_forest"}
+    ]},
+    {"id": "meet_child", "require": ["brooks_joined"], "trigger": {"type": "near", "target": "child", "radius": 4}, "actions": [
+      {"do": "stop_party"},
+      {"do": "dialogue", "id": "child_meet"},
+      {"do": "set_flag", "flag": "child_met"},
+      {"do": "objective", "id": "follow_child"},
+      {"do": "guide", "npc": "child", "path": [[61, 24], [65, 25], [69, 25], [73, 25]], "flag": "child_guide_done"}
+    ]},
+    {"id": "village_arrival", "require": ["child_guide_done"], "trigger": {"type": "near", "target": "child", "radius": 5}, "actions": [
+      {"do": "stop_party"},
+      {"do": "dialogue", "id": "village_arrival"},
+      {"do": "set_flag", "flag": "village_arrived"},
+      {"do": "camera_zoom", "value": 1.25},
+      {"do": "objective", "id": "explore_village"}
+    ]},
+    {"id": "find_moretti", "require": ["village_arrived"], "trigger": {"type": "near", "target": "moretti", "radius": 3}, "actions": [
+      {"do": "stop_party"},
+      {"do": "dialogue", "id": "moretti_join"},
+      {"do": "join", "unit": "moretti"},
+      {"do": "set_flag", "flag": "moretti_joined"},
+      {"do": "objective", "id": "milestone_done"},
+      {"do": "wait", "seconds": 0.6},
+      {"do": "milestone", "text": "첫 번째 마일스톤 완료\n\n분대장 · 정찰병 · 의무병 · 통신병 4인 합류\n\n(기획서상 다음 단계: 마을 생활 → 징세 호송대 전투)"}
+    ]}
+  ]
+}

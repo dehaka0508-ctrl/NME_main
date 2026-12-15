@@ -1,0 +1,39 @@
+{
+  "_note": "오프닝 맵(숲 → 첫 마을). 타일 좌표 기준, 1타일 = 32px. 지형은 seed로 고정 생성되므로 같은 seed면 항상 같은 숲이 나온다. 좌표·크기는 검토용 임시값.",
+  "name": "opening",
+  "size": [100, 50],
+  "seed": 20261215,
+  "border": 2,
+  "forest": {"rect": [0, 0, 68, 50], "noise_frequency": 0.09, "threshold": 0.02, "sparse": 0.05, "rock_chance": 0.015},
+  "grounds": [
+    {"rect": [68, 4, 30, 42]}
+  ],
+  "clearings": [
+    {"center": [8, 25], "radius": 5},
+    {"center": [28, 14], "radius": 4},
+    {"center": [42, 34], "radius": 4},
+    {"center": [57, 24], "radius": 5},
+    {"center": [18, 38], "radius": 4}
+  ],
+  "ponds": [
+    {"center": [18, 40], "radius": 2}
+  ],
+  "paths": [
+    {"width": 1, "points": [[8, 25], [17, 22], [28, 14], [34, 22], [42, 34], [50, 29], [57, 24], [68, 25], [96, 25]]},
+    {"width": 0, "points": [[84, 25], [84, 40]]},
+    {"width": 0, "points": [[78, 25], [78, 10]]}
+  ],
+  "structures": [
+    {"type": "house", "rect": [71, 13, 5, 4]},
+    {"type": "house", "rect": [86, 12, 5, 4]},
+    {"type": "house", "rect": [90, 18, 5, 4]},
+    {"type": "house", "rect": [71, 30, 5, 4]},
+    {"type": "house", "rect": [88, 31, 5, 4]},
+    {"type": "well", "rect": [80, 20, 2, 2]},
+    {"type": "field", "rect": [72, 37, 10, 5]},
+    {"type": "fence", "rect": [71, 42, 12, 1]},
+    {"type": "woodpile", "rect": [55, 21, 1, 1]},
+    {"type": "woodpile", "rect": [60, 27, 1, 1]},
+    {"type": "woodpile", "rect": [74, 18, 2, 1]}
+  ]
+}
