@@ -291,9 +291,24 @@ func _unhandled_input(event: InputEvent) -> void:
 		KEY_SPACE:
 			if not selection.selected.is_empty():
 				camera.focus_on(selection.center_of(selection.selected))
+		KEY_Y:
+			_toggle_follow()
 		_:
 			return
 	get_viewport().set_input_as_handled()
+
+
+## Y: 지금 선택한 대원들의 중심을 화면이 따라간다. 다시 누르거나 화면을 직접 움직이면 해제.
+func _toggle_follow() -> void:
+	if camera.is_following():
+		camera.stop_follow()
+		hud.show_toast("화면 따라가기 해제")
+		return
+	if selection.selected.is_empty():
+		hud.show_toast("따라갈 대원을 선택하세요")
+		return
+	camera.follow(selection.selected)
+	hud.show_toast("화면 따라가기 (%d명)  ·  Y: 해제" % selection.selected.size())
 
 
 func _toggle_sheet() -> void:

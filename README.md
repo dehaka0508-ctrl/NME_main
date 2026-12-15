@@ -6,7 +6,7 @@ Godot 4.8 + GDScript로 구현한 프로토타입입니다. 그래픽은 기획�
 
 ## 실행
 
-1. Godot 4.8 실행 → 「가져오기」 → 이 폴더의 `project.godot` 선택 → 실행(F5)
+1. 바탕화면의 **No Man's Era 실행** 바로가기 (편집기는 **No Man's Era 편집기**)
 2. 또는 PowerShell에서:
    ```powershell
    & "$env:LOCALAPPDATA\Microsoft\WinGet\Packages\GodotEngine.GodotEngine_Microsoft.Winget.Source_8wekyb3d8bbwe\Godot_v4.8-stable_win64.exe" --path .
@@ -20,7 +20,8 @@ Godot 4.8 + GDScript로 구현한 프로토타입입니다. 그래픽은 기획�
 | 좌클릭 · Shift+좌클릭 · 드래그 · 더블클릭 | 선택 · 추가/해제 · 박스 선택 · 화면 안 전원 |
 | Ctrl+A / X | 전원 선택 / 정지 |
 | Ctrl+1~9 / 1~9 | 부대 지정 / 호출 (두 번 누르면 카메라 이동) |
-| WASD·방향키 / 휠 / 가운데 드래그 / Space | 카메라 이동 / 줌 / 이동 / 선택 대원에게 |
+| 커서를 화면 가장자리·귀퉁이로 / 휠 / 가운데 드래그 | 카메라 이동 / 줌 / 이동 (커서는 창 안에 고정, Alt+Tab으로 전환) |
+| Space / Y | 선택 대원에게 카메라 이동 / 선택 대원 중심 따라가기 (다시 Y 또는 화면 이동 시 해제) |
 | Tab / H / F5 / F9 / F10 | 능력치 / 힌트 / 저장 / 불러오기 / 디버그 |
 
 ## 구조

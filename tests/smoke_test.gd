@@ -130,6 +130,18 @@ func _after_load() -> void:
 	if main.objective_id != "milestone_done":
 		failures.append("불러온 뒤 목표 %s" % main.objective_id)
 	print("[불러오기] 파티=%s 목표=%s NPC=%d" % [GameState.party, main.objective_id, main.npcs.size()])
+	# Y 따라가기: 선택 → 따라가기 켜짐 → 다시 Y로 해제
+	main.select_ids(["walker", "valverde"])
+	main._toggle_follow()
+	if not main.camera.is_following():
+		failures.append("Y 따라가기가 켜지지 않음")
+	main._toggle_follow()
+	if main.camera.is_following():
+		failures.append("Y 따라가기가 해제되지 않음")
+	main._toggle_follow()
+	main.camera.focus_on(Vector2(100, 100))
+	if main.camera.is_following():
+		failures.append("화면 이동 후에도 따라가기 유지됨")
 	_finish()
 
 
