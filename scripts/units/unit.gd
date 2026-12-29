@@ -1,12 +1,16 @@
 class_name Unit
 extends Node2D
 ## 분대원·NPC 공통 유닛. 1명이든 15명이든 같은 구조로 움직인다.
-## 위치(position)는 발밑 기준. 지금은 사각형 임시 그래픽이며 스프라이트로 바꿀 때 _draw만 교체하면 된다.
+## 위치(position)는 발밑 기준. 스프라이트가 없는 유닛은 사각형 임시 그래픽을 유지한다.
 
 signal arrived(unit: Unit)
 
 const UI_FONT := preload("res://assets/fonts/ui_font.tres")
 const SELECT_COLOR := Color("#8cff5a")
+# 64×64 native tiles: rows right/left/down/up/fallen; columns idle + 6 walk frames.
+const CHARACTER_ART := {"walker": preload("res://assets/characters/walker.png")}
+const ART_CELL := 64
+const WALK_FRAME_DISTANCE := 8.0  # 이동 거리에 비례해 프레임이 진행되므로 속도 변화에도 대응.
 
 var unit_id := ""
 var display_name := ""
@@ -29,6 +33,41 @@ var path := PackedVector2Array()
 var path_index := 0
 var dest_cell := Vector2i(-1, -1)
 var facing := Vector2.DOWN
+var walk_frame := 0
+var _walk_distance := 0.0
+
+
+func has_character_art() -> bool:
+	return CHARACTER_ART.has(unit_id)
+
+
+func character_portrait() -> Texture2D:
+	if not has_character_art():
+		return null
+	var portrait := AtlasTexture.new()
+	portrait.atlas = CHARACTER_ART[unit_id]
+	portrait.region = Rect2(16, 2 * ART_CELL, 32, 32) # 정면 얼굴
+	portrait.filter_clip = true
+	return portrait
+
+
+func character_art_region() -> Rect2:
+	if downed:
+		return Rect2(0, 4 * ART_CELL, ART_CELL, ART_CELL)
+	var row: int
+	if absf(facing.x) >= absf(facing.y):
+		row = 0 if facing.x >= 0.0 else 1
+	else:
+		row = 2 if facing.y >= 0.0 else 3
+	return Rect2(walk_frame * ART_CELL, row * ART_CELL, ART_CELL, ART_CELL)
+
+
+func _reset_walk_animation() -> void:
+	_walk_distance = 0.0
+	if walk_frame != 0:
+		walk_frame = 0
+		queue_redraw()
+
 
 
 func setup(id: String, name_text: String, short_label: String, color: Color, move_speed: float, map: WorldMap) -> void:
@@ -51,6 +90,7 @@ func move_to(target: Vector2) -> void:
 
 
 func stop() -> void:
+	_reset_walk_animation()
 	path = PackedVector2Array()
 	path_index = 0
 	if world:
@@ -62,7 +102,19 @@ func is_moving() -> bool:
 
 
 func _process(delta: float) -> void:
+	var old_position := position
 	_step_path(delta)
+	if not has_character_art():
+		return
+	var travelled := old_position.distance_to(position)
+	if downed or not is_moving():
+		_reset_walk_animation()
+	elif travelled > 0.0:
+		_walk_distance = fmod(_walk_distance + travelled, WALK_FRAME_DISTANCE * 6.0)
+		var next_frame := 1 + int(_walk_distance / WALK_FRAME_DISTANCE)
+		if next_frame != walk_frame:
+			walk_frame = next_frame
+			queue_redraw()
 
 
 func _step_path(delta: float) -> void:
@@ -71,6 +123,11 @@ func _step_path(delta: float) -> void:
 	var target := path[path_index]
 	var to := target - position
 	var step := speed * delta
+	if to.length_squared() > 0.0001:
+		var f := to.normalized()
+		if f.distance_to(facing) > 0.05:
+			facing = f
+			queue_redraw()
 	if to.length() <= step:
 		position = target
 		path_index += 1
@@ -79,15 +136,15 @@ func _step_path(delta: float) -> void:
 			path_index = 0
 			arrived.emit(self)
 	else:
-		var f := to.normalized()
-		if f.distance_to(facing) > 0.05:
-			facing = f
-			queue_redraw()
-		position += f * step
+		position += to.normalized() * step
 
 
 ## 클릭 판정용 사각형(월드 좌표).
 func hit_rect() -> Rect2:
+	if has_character_art():
+		if downed:
+			return Rect2(position + Vector2(-31, -29), Vector2(62, 33))
+		return Rect2(position + Vector2(-18, -62), Vector2(36, 66))
 	if downed:
 		return Rect2(position + Vector2(-17, -16), Vector2(34, 18))
 	var h := 38.0 * body_scale
@@ -101,6 +158,18 @@ func _draw() -> void:
 	if selected:
 		draw_arc(Vector2.ZERO, 16.0, 0.0, TAU, 32, SELECT_COLOR, 3.0)
 	draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
+
+	if has_character_art():
+		# 그림의 발밑 기준점(32, 62)을 유닛 위치와 일치시킨다.
+		draw_texture_rect_region(CHARACTER_ART[unit_id],
+			Rect2(-32, -62, ART_CELL, ART_CELL), character_art_region())
+		if downed:
+			draw_string_outline(UI_FONT, Vector2(-40, -33), "...", HORIZONTAL_ALIGNMENT_CENTER, 80, 12, 4, Color(0, 0, 0, 0.8))
+			draw_string(UI_FONT, Vector2(-40, -33), "...", HORIZONTAL_ALIGNMENT_CENTER, 80, 12, Color.WHITE)
+		elif label != "":
+			draw_string_outline(UI_FONT, Vector2(-40, -66), label, HORIZONTAL_ALIGNMENT_CENTER, 80, 12, 4, Color(0, 0, 0, 0.8))
+			draw_string(UI_FONT, Vector2(-40, -66), label, HORIZONTAL_ALIGNMENT_CENTER, 80, 12, Color.WHITE)
+		return
 
 	var outline := Color(0, 0, 0, 0.7)
 	if downed:

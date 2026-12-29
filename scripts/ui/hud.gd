@@ -296,8 +296,8 @@ func rebuild_portraits(units: Array, selected_ids: Array) -> void:
 		var data: Dictionary = DataDB.characters.get(id, {})
 		var p := _panel(true)
 		p.custom_minimum_size = Vector2(80, 88)
-		p.tooltip_text = "%s (%s)\n%s · %s\n\n클릭: 선택 · Shift+클릭: 추가\n더블클릭: 카메라 이동 · Tab: 능력치" % [
-			data.get("short_name", id), data.get("full_name", ""), data.get("post", ""), data.get("rank", "")]
+		p.tooltip_text = "%s (%s)\n%s\n\n클릭: 선택 · Shift+클릭: 추가\n더블클릭: 카메라 이동 · Tab: 능력치" % [
+			data.get("short_name", id), data.get("full_name", ""), data.get("post", "")]
 		var v := VBoxContainer.new()
 		v.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		v.add_theme_constant_override("separation", 2)
@@ -307,13 +307,23 @@ func rebuild_portraits(units: Array, selected_ids: Array) -> void:
 		face.custom_minimum_size = Vector2(58, 48)
 		face.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		v.add_child(face)
-		var ini := _label(str(data.get("initials", "?")), 26)
-		ini.set_anchors_preset(Control.PRESET_FULL_RECT)
-		ini.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		ini.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-		ini.add_theme_constant_override("outline_size", 4)
-		ini.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.6))
-		face.add_child(ini)
+		if u.has_character_art():
+			var portrait := TextureRect.new()
+			portrait.texture = u.character_portrait()
+			portrait.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+			portrait.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+			portrait.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+			portrait.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+			portrait.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			face.add_child(portrait)
+		else:
+			var ini := _label(str(data.get("initials", "?")), 26)
+			ini.set_anchors_preset(Control.PRESET_FULL_RECT)
+			ini.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+			ini.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+			ini.add_theme_constant_override("outline_size", 4)
+			ini.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.6))
+			face.add_child(ini)
 		var nm := _label(u.display_name, 13)
 		nm.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		v.add_child(nm)
@@ -430,8 +440,13 @@ func show_sheet(unit_id: String) -> void:
 	for c in _sheet_body.get_children():
 		c.queue_free()
 	_sheet_body.add_child(_label("%s  —  %s" % [data.get("short_name", ""), data.get("full_name", "")], 19, Color(str(data.get("color", "#ffffff"))).lightened(0.3)))
-	_sheet_body.add_child(_label("%s · %s · %s세   |   적성 예시: %s (고정 클래스 아님)" % [
-		data.get("post", ""), data.get("rank", ""), str(data.get("age", "?")), data.get("role_hint", "")], 14, Color("#d8cdb5")))
+	_sheet_body.add_child(_label("%s · %s세   |   적성 예시: %s (고정 클래스 아님)" % [
+		data.get("post", ""), str(data.get("age", "?")), data.get("role_hint", "")], 14, Color("#d8cdb5")))
+	for key in ["background", "expertise", "knowledge_limits"]:
+		if data.has(key):
+			var field := _label(str(data[key]), 13, Color("#d8cdb5"))
+			field.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+			_sheet_body.add_child(field)
 	var cols := HBoxContainer.new()
 	cols.add_theme_constant_override("separation", 18)
 	cols.mouse_filter = Control.MOUSE_FILTER_IGNORE

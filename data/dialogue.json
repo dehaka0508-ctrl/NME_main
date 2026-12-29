@@ -12,7 +12,7 @@
       {"speaker": "walker", "text": "분대원들도 근처에 있을지 모른다. 우선 주변부터 살펴보자."}
     ],
     "valverde_join": [
-      {"speaker": "valverde", "text": "...대위님? 대위님! 다행이다, 저만 이상한 데 떨어진 줄 알았습니다."},
+      {"speaker": "valverde", "text": "...팀장님? 팀장님! 다행이다, 저만 이상한 데 떨어진 줄 알았습니다."},
       {"speaker": "walker", "text": "다친 데는 없나, 발베르데?"},
       {"speaker": "valverde", "text": "멀쩡합니다. 장비는 몽땅 사라졌지만요."},
       {"speaker": "walker", "text": "다른 대원들도 이 근처에 있을 거다. 같이 찾는다."},
@@ -20,9 +20,9 @@
     ],
     "brooks_join": [
       {"speaker": "brooks", "text": "젠장... 머리가 깨질 것 같군."},
-      {"speaker": "valverde", "text": "브룩스 상사님!"},
-      {"speaker": "brooks", "text": "소리 지르지 마, 일병. 귀는 멀쩡하니까."},
-      {"speaker": "brooks", "text": "대위님도 무사하시군요. 다친 데 있으면 지금 말하십시오. 나중에 쓰러지지 말고."},
+      {"speaker": "valverde", "text": "브룩스 선생님!"},
+      {"speaker": "brooks", "text": "소리 지르지 마, 발베르데. 귀는 멀쩡하니까."},
+      {"speaker": "brooks", "text": "팀장님도 무사하시군요. 다친 데 있으면 지금 말하십시오. 나중에 쓰러지지 말고."},
       {"speaker": "walker", "text": "괜찮다. 셋이면 시작은 할 수 있다. 숲을 빠져나갈 길부터 찾자."}
     ],
     "child_meet": [
@@ -36,13 +36,17 @@
       {"speaker": "valverde", "text": "...생각보다 조용하네요."},
       {"speaker": "child", "text": "요즘은 다들 배가 고파서 그래요. 곳간이 텅 비었거든요."},
       {"speaker": "walker", "text": "......"},
+      {"speaker": "child", "text": "목마르시면 우물물을 떠다 드릴게요."},
+      {"speaker": "brooks", "text": "잠깐. 바로 마시지 말고 끓인 물을 줘. 손도 씻고."},
+      {"speaker": "child", "text": "왜요? 우물은 사제님이 축복해 주셨어요."},
+      {"speaker": "brooks", "text": "축복이 물속에 든 병균까지 없애 주진 않으니까."},
       {"speaker": "child", "text": "아, 아까 아저씨들이랑 비슷한 옷을 입은 사람도 왔었어요. 저쪽에서 어른들이랑 얘기하고 있을 거예요."}
     ],
     "moretti_join": [
       {"speaker": "villager", "text": "그러니까 그 '무전'이라는 게 어느 영지에 있는 거요?"},
       {"speaker": "moretti", "text": "영지가 아니라... 음, 멀리 있는 사람과 말을 주고받는 물건인데—"},
       {"speaker": "villager", "text": "멀리 있는 사람과 어떻게 말을 하오? 소리를 아주 크게 지르는 거요?"},
-      {"speaker": "moretti", "text": "...아, 대위님!"},
+      {"speaker": "moretti", "text": "...아, 팀장님!"},
       {"speaker": "moretti", "text": "말은 통하는데 대화가 안 통합니다."},
       {"speaker": "walker", "text": "무사해서 다행이다, 모레티."},
       {"speaker": "moretti", "text": "...좋습니다, 일단 이름부터 물어볼까요?"},

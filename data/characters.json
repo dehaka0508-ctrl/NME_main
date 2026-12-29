@@ -1,5 +1,5 @@
 {
-  "_note": "노션 '02. 캐릭터 및 동료'와 '10. 능력치' 기준. 능력치는 임시 배분(시작 상한 50, 추후 리밸런싱). 나이 등 '(제안)' 항목은 확정 아님.",
+  "_note": "노션 '02. 캐릭터 및 동료'와 '10. 능력치' 기준. 능력치는 임시 배분(시작 상한 50, 추후 리밸런싱). 현 PMC 역할을 표기하며 군 계급은 사용하지 않는다. 나이는 임시값.",
   "stat_groups": [
     {"name": "신체", "keys": ["strength", "power", "quickness", "agility", "stamina", "toughness"]},
     {"name": "정신·인지", "keys": ["judgment", "reaction", "focus", "composure", "courage", "spatial", "learning", "leadership"]},
@@ -15,56 +15,59 @@
   "characters": {
     "walker": {
       "full_name": "Dean Robert Walker", "short_name": "워커", "initials": "W", "color": "#4a6fa5",
-      "rank": "대위", "age": 37, "post": "분대장", "role_hint": "지휘관",
+      "age": 37, "post": "분대장", "role_hint": "지휘관",
       "stats": {"strength": 46, "power": 43, "quickness": 35, "agility": 34, "stamina": 40, "toughness": 44,
         "judgment": 48, "reaction": 39, "focus": 45, "composure": 43, "courage": 49, "spatial": 44, "learning": 43, "leadership": 50,
         "melee": 44, "aim": 43, "stealth": 36, "observation": 44, "tactics": 50, "medicine": 25, "engineering": 28, "communication": 46}
     },
     "atkins": {
       "full_name": "Claire Kate Atkins", "short_name": "앳킨스", "initials": "A", "color": "#7b6d9e",
-      "rank": "소위", "age": 33, "post": "부분대장", "role_hint": "선봉장·독립 지휘",
+      "age": 33, "post": "부분대장", "role_hint": "선봉장·독립 지휘",
       "stats": {"strength": 30, "power": 36, "quickness": 44, "agility": 44, "stamina": 35, "toughness": 31,
         "judgment": 50, "reaction": 49, "focus": 48, "composure": 50, "courage": 46, "spatial": 45, "learning": 42, "leadership": 49,
         "melee": 45, "aim": 38, "stealth": 36, "observation": 41, "tactics": 44, "medicine": 22, "engineering": 22, "communication": 39}
     },
     "brooks": {
       "full_name": "Isaac James Brooks", "short_name": "브룩스", "initials": "B", "color": "#a84444",
-      "rank": "상사", "age": 35, "post": "의무병", "role_hint": "치료사",
+      "age": 35, "post": "의무 담당", "role_hint": "치료사",
+      "background": "전직 군의관 · 정형외과 전문의 출신 PMC 의무 담당",
+      "expertise": "근골격계 외상, 야전응급의료, 일반 공중보건·감염 예방",
+      "knowledge_limits": "약품 제조·분리, 미생물 배양·균주 개량은 전문 분야가 아니다. 현지 약용식물과 질병은 현지 전문가와 함께 연구한다.",
       "stats": {"strength": 40, "power": 36, "quickness": 32, "agility": 30, "stamina": 43, "toughness": 42,
         "judgment": 45, "reaction": 43, "focus": 50, "composure": 48, "courage": 47, "spatial": 35, "learning": 44, "leadership": 38,
         "melee": 32, "aim": 33, "stealth": 29, "observation": 41, "tactics": 35, "medicine": 50, "engineering": 23, "communication": 25}
     },
     "lindholm": {
       "full_name": "Svante Gustav Lindholm", "short_name": "린드홀름", "initials": "L", "color": "#b8955a",
-      "rank": "하사", "age": 29, "post": "공병", "role_hint": "제작자·기술 연구",
+      "age": 29, "post": "공병", "role_hint": "제작자·기술 연구",
       "stats": {"strength": 28, "power": 29, "quickness": 30, "agility": 31, "stamina": 33, "toughness": 30,
         "judgment": 38, "reaction": 34, "focus": 46, "composure": 35, "courage": 37, "spatial": 47, "learning": 49, "leadership": 25,
         "melee": 31, "aim": 29, "stealth": 25, "observation": 35, "tactics": 30, "medicine": 22, "engineering": 50, "communication": 38}
     },
     "valverde": {
       "full_name": "Gabriel Martin Valverde", "short_name": "발베르데", "initials": "V", "color": "#2a9d8f",
-      "rank": "일병", "age": 22, "post": "정찰병", "role_hint": "척후병·기동형 만능",
+      "age": 22, "post": "정찰병", "role_hint": "척후병·기동형 만능",
       "stats": {"strength": 45, "power": 48, "quickness": 49, "agility": 47, "stamina": 48, "toughness": 45,
         "judgment": 37, "reaction": 48, "focus": 39, "composure": 36, "courage": 47, "spatial": 46, "learning": 50, "leadership": 22,
         "melee": 40, "aim": 40, "stealth": 46, "observation": 45, "tactics": 29, "medicine": 18, "engineering": 20, "communication": 29}
     },
     "kawasaka": {
       "full_name": "Sui Kawasaka", "short_name": "가와사카", "initials": "K", "color": "#3b4a5a",
-      "rank": "병장", "age": 24, "post": "저격수", "role_hint": "궁수·관측",
+      "age": 24, "post": "저격수", "role_hint": "궁수·관측",
       "stats": {"strength": 30, "power": 31, "quickness": 32, "agility": 34, "stamina": 35, "toughness": 32,
         "judgment": 35, "reaction": 44, "focus": 50, "composure": 50, "courage": 39, "spatial": 49, "learning": 33, "leadership": 18,
         "melee": 24, "aim": 50, "stealth": 50, "observation": 50, "tactics": 27, "medicine": 17, "engineering": 23, "communication": 15}
     },
     "moretti": {
       "full_name": "Marco Luca Moretti", "short_name": "모레티", "initials": "M", "color": "#d9ab3a",
-      "rank": "하사", "age": 26, "post": "통신병", "role_hint": "교섭관·기술 지원",
+      "age": 26, "post": "통신병", "role_hint": "교섭관·기술 지원",
       "stats": {"strength": 34, "power": 36, "quickness": 39, "agility": 40, "stamina": 40, "toughness": 36,
         "judgment": 41, "reaction": 40, "focus": 42, "composure": 41, "courage": 41, "spatial": 39, "learning": 46, "leadership": 36,
         "melee": 35, "aim": 36, "stealth": 34, "observation": 40, "tactics": 38, "medicine": 23, "engineering": 45, "communication": 50}
     },
     "zakareishvili": {
       "full_name": "Ilya Nikolai Zakareishvili", "short_name": "자카레이슈빌리", "initials": "Z", "color": "#7f5539",
-      "rank": "중사", "age": 32, "post": "중화기병", "role_hint": "중장비·선봉·중장기병",
+      "age": 32, "post": "중화기병", "role_hint": "중장비·선봉·중장기병",
       "stats": {"strength": 50, "power": 50, "quickness": 40, "agility": 31, "stamina": 45, "toughness": 50,
         "judgment": 47, "reaction": 40, "focus": 43, "composure": 45, "courage": 49, "spatial": 44, "learning": 44, "leadership": 37,
         "melee": 44, "aim": 38, "stealth": 20, "observation": 42, "tactics": 44, "medicine": 21, "engineering": 28, "communication": 35}

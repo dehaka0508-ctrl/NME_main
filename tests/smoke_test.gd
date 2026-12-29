@@ -25,6 +25,8 @@ func _ready() -> void:
 	main = load("res://scenes/main.tscn").instantiate()
 	add_child(main)
 	_check_paths()
+	_check_walker_art()
+	_check_brooks_profile()
 
 
 func _check_paths() -> void:
@@ -43,6 +45,63 @@ func _check_paths() -> void:
 		var c: Array = placements[id]["cell"]
 		if not w.is_walkable(Vector2i(c[0], c[1])):
 			failures.append("배치 칸이 막힘: " + id)
+
+
+func _check_brooks_profile() -> void:
+	var b: Dictionary = DataDB.characters.get("brooks", {})
+	for key in ["background", "expertise", "knowledge_limits"]:
+		if str(b.get(key, "")).is_empty():
+			failures.append("브룩스 프로필 누락: " + key)
+	for id in DataDB.characters:
+		if DataDB.characters[id].has("rank"):
+			failures.append("PMC 이전 계급 표기: " + id)
+	var found := false
+	for line in DataDB.dialogues.get("village_arrival", []):
+		if line.get("speaker") == "brooks" and str(line.get("text", "")).contains("병균"):
+			found = true
+	if not found:
+		failures.append("첫 마을 위생 복선 누락")
+	main.hud.show_sheet("brooks")
+	if not main.hud.is_sheet_open():
+		failures.append("브룩스 프로필 창 열리지 않음")
+	main.hud.hide_sheet()
+
+
+func _check_walker_art() -> void:
+	var u := Unit.new()
+	u.unit_id = "walker"
+	u.speed = 100.0
+	add_child(u)
+	u.set_process(false)
+	if not u.has_character_art() or u.character_portrait() == null:
+		failures.append("워커 스프라이트/초상화 없음")
+		u.queue_free()
+		return
+	if u.character_art_region() != Rect2(0, 128, 64, 64):
+		failures.append("워커 초기 정면 프레임 오류")
+	var dirs := [Vector2.RIGHT, Vector2.LEFT, Vector2.DOWN, Vector2.UP]
+	for row in range(dirs.size()):
+		u.stop()
+		u.position = Vector2.ZERO
+		u.path = PackedVector2Array([Vector2(dirs[row]) * 1000.0])
+		u.path_index = 0
+		var frames_seen := {}
+		for step_i in range(12):
+			u._process(0.08)
+			var region := u.character_art_region()
+			frames_seen[region.position.x] = true
+			if region.position.y != row * 64 or region.size != Vector2(64, 64):
+				failures.append("워커 이동 방향/셀 오류: %d" % row)
+		if frames_seen.size() != 6 or frames_seen.has(0.0):
+			failures.append("워커 6프레임 재생 오류: %d" % row)
+		u.stop()
+		if u.character_art_region().position.x != 0.0:
+			failures.append("워커 정지 후 기본 프레임 오류")
+	u.downed = true
+	if u.character_art_region() != Rect2(0, 256, 64, 64):
+		failures.append("워커 쓰러짐 프레임 오류")
+	u.queue_free()
+	print("[그래픽] 워커 4방향·6프레임·정지·쓰러짐·초상화 검사")
 
 
 func _process(_delta: float) -> void:

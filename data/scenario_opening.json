@@ -77,7 +77,7 @@
       {"do": "set_flag", "flag": "moretti_joined"},
       {"do": "objective", "id": "milestone_done"},
       {"do": "wait", "seconds": 0.6},
-      {"do": "milestone", "text": "첫 번째 마일스톤 완료\n\n분대장 · 정찰병 · 의무병 · 통신병 4인 합류\n\n(기획서상 다음 단계: 마을 생활 → 징세 호송대 전투)"}
+      {"do": "milestone", "text": "첫 번째 마일스톤 완료\n\n분대장 · 정찰병 · 의무 담당 · 통신병 4인 합류\n\n(기획서상 다음 단계: 마을 생활 → 징세 호송대 전투)"}
     ]}
   ]
 }
